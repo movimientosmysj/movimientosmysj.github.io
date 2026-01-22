@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrupación de Desocupados – Santa María y San José</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <img src="assets/logo.jpeg" class="logo" alt="Logo">
+
+  <h1>Agrupación de Desocupados – Santa María y San José</h1>
+
+  <!-- NAV DESKTOP -->
+  <nav class="nav-desktop">
+    <a href="nosotros.html">Sobre Nosotros</a>
+    <a href="talentos/index.html">Talentos</a>
+  </nav>
+
+  <!-- BOTÓN HAMBURGUESA -->
+  <button class="menu-btn" id="menuBtn" aria-label="Menú">
+    ☰
+  </button>
+
+  <!-- NAV MOBILE -->
+  <nav class="nav-mobile" id="mobileMenu">
+    <a href="nosotros.html">Sobre Nosotros</a>
+    <a href="talentos/index.html">Talentos</a>
+  </nav>
+</header>
+
+<main class="feed">
+
+  <!-- Post 1 - Con imagen -->
+  <div class="post" data-post-id="1">
+    <div class="post-header">
+      <img src="assets/logo.jpeg" class="avatar" alt="Avatar">
+      <div class="post-info">
+        <strong>Agrupación de Desocupados</strong>
+        <span>Marcha – Santa María</span>
+      </div>
+    </div>
+
+    <p class="post-text">
+      Hoy realizamos una marcha pacífica reclamando trabajo digno para nuestras familias.
+    </p>
+
+    <img src="assets/marcha.jpg" class="post-image" alt="Imagen de la marcha">
+
+    <div class="like-count">
+      ❤️ <span class="likes">0</span> apoyos
+    </div>
+
+    <div class="post-actions">
+      <button class="like">❤️ Me gusta</button>
+      <button class="comment-btn">💬 Comentar</button>
+      <button class="share">🔄 Compartir</button>
+    </div>
+
+    <div class="comments-section">
+      <div class="comments-list"></div>
+      <div class="comment-input-wrapper">
+        <input type="text" class="comment-input" placeholder="Escribí un comentario...">
+        <button class="send-comment">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post 2 - Sin imagen -->
+  <div class="post" data-post-id="2">
+    <div class="post-header">
+      <img src="assets/logo.jpeg" class="avatar" alt="Avatar">
+      <div class="post-info">
+        <strong>Agrupación de Desocupados</strong>
+        <span>Comunicado – San José</span>
+      </div>
+    </div>
+
+    <p class="post-text">
+      Informamos que este sábado realizaremos una asamblea abierta en la plaza central. Los esperamos a todos a las 17hs.
+    </p>
+
+    <div class="like-count">
+      ❤️ <span class="likes">0</span> apoyos
+    </div>
+
+    <div class="post-actions">
+      <button class="like">❤️ Me gusta</button>
+      <button class="comment-btn">💬 Comentar</button>
+      <button class="share">🔄 Compartir</button>
+    </div>
+
+    <div class="comments-section">
+      <div class="comments-list"></div>
+      <div class="comment-input-wrapper">
+        <input type="text" class="comment-input" placeholder="Escribí un comentario...">
+        <button class="send-comment">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post 3 - Con imagen -->
+  <div class="post" data-post-id="3">
+    <div class="post-header">
+      <img src="assets/logo.jpeg" class="avatar" alt="Avatar">
+      <div class="post-info">
+        <strong>Agrupación de Desocupados</strong>
+        <span>Solidaridad – Santa María</span>
+      </div>
+    </div>
+
+    <p class="post-text">
+      Gracias a todos los que colaboraron con la colecta de alimentos. Juntos somos más fuertes. 💪
+    </p>
+
+    <img src="assets/solidaridad.jpg" class="post-image" alt="Imagen de solidaridad">
+
+    <div class="like-count">
+      ❤️ <span class="likes">0</span> apoyos
+    </div>
+
+    <div class="post-actions">
+      <button class="like">❤️ Me gusta</button>
+      <button class="comment-btn">💬 Comentar</button>
+      <button class="share">🔄 Compartir</button>
+    </div>
+
+    <div class="comments-section">
+      <div class="comments-list"></div>
+      <div class="comment-input-wrapper">
+        <input type="text" class="comment-input" placeholder="Escribí un comentario...">
+        <button class="send-comment">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== MODAL POST DETALLE ===== -->
+<div class="post-modal" id="postModal">
+  <div class="post-modal-overlay"></div>
+
+  <div class="post-modal-content">
+    <!-- Imagen -->
+    <div class="post-modal-image">
+      <img id="modalImage" src="" alt="">
+    </div>
+
+    <!-- Info -->
+    <div class="post-modal-info">
+      <button class="close-modal" id="closeModal">✕</button>
+
+      <div class="post-header">
+        <img src="assets/logo.jpeg" class="avatar">
+        <div class="post-info">
+          <strong id="modalAuthor"></strong>
+          <span id="modalSubtitle"></span>
+        </div>
+      </div>
+
+      <p class="post-text" id="modalText"></p>
+
+      <div class="like-count">
+        ❤️ <span id="modalLikes">0</span> apoyos
+      </div>
+
+      <div class="post-actions">
+        <button>❤️ Me gusta</button>
+        <button>💬 Comentar</button>
+        <button>🔄 Compartir</button>
+      </div>
+
+      <div class="comments-section">
+        <div class="comments-list"></div>
+
+        <div class="comment-input-wrapper">
+          <input type="text" placeholder="Escribí un comentario...">
+          <button class="send-comment">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  © 2026 <span>Agrupación de Desocupados</span> – Santa María & San José
+</footer>
+
+<script src="js/main.js"></script>
+<script type="module" src="js/reacciones.js"></script>
+</body>
+</html>

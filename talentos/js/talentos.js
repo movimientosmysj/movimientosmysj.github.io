@@ -1,0 +1,219 @@
+const talentos = [
+{
+nombre: "Carolina Elsa Mamani",
+oficio: "Auxilia de Higiene y Seguridad, Mucama, Atencion al Cliente",
+email: "solangelorelimamani@gmail.com",
+estado: "Desocupada",
+foto: "assets/personas/caro.jpeg"
+},
+{
+nombre: "Enzo Joaquin Alvarez",
+oficio: "Auxiliar Electricista Domiciliario, Operador de Grua y Manejo Defensivo de Camión, Ayudante de Cocina",
+email: "enzojoaquin2123@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/enzo.jpeg"
+},
+{
+nombre: "Juan Ramon Pachau",
+oficio: "Curso de Entrenamiento en rescate, Curso de Brigadista de Emergencias Médicas, Curso de Certificación Líderes de Evacuación, Capacitación de Vigilador",
+email: "pachaujuan396@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/juan.jpeg"
+},
+{
+nombre: "Carlos Ivan Laime",
+oficio: "Electricista, Plomeria, Armador, Limpieza y ordenanza, Medio oficial (construcciones varias), Ayudante de carpintero, Ayudante de perforaciones, armador de estructuras de hormigón",
+email: "laimebombinhio746@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/carlos.jpeg"
+},
+{
+nombre: "Oscar Saul Chaile Pasayo",
+oficio: "Oficial Cañista, Montaje de Cañerias, Soldador de Estructuras, Chofer de Vehiculos Livianos, Torque en General",
+email: "oscarch.1946@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/oscar.jpeg"
+},
+{
+nombre: "Oscar Omar Chaile",
+oficio: "Perito Mercantil con Orientacion en Auxiliar en Administracion",
+email: "omarchaile9@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/omar.jpeg"
+},
+{
+nombre: "Joel Hernan Sequeira",
+oficio: "Curso de entrenamiento minero, Curso teórico-práctico de auxiliar técnico en higiene, seguridad y medio ambiente industrial, capacitación de trabajo en altura, capacitación de trabajo en espacio confinado",
+email: "sequeirajoelsoo@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/joel.jpeg"
+},
+{
+nombre: "Jose Felipe Alvarez",
+oficio: "Técnico Mecánico, Ayudante de Mecánica, Soldadura, Oficial Montador de estructuras, Oficial Cañista Piping, Tareas generales, Mantenimiento de espacios, Manteniendo de edificios, Mantenimiento en general, Manejo de herramientas, Trabajo en alturas, Trabajo confinados, Mantenimiento de bombas hidráulicas",
+email: "+5493838471839",
+estado: "Desocupado",
+foto: "assets/personas/jose.png"
+},
+{
+nombre: "Lucas Iván Escalante",
+oficio: "Informatica Aplicada, Mecánica del Automotor, Electricidad del Automotor",
+email: "luksivan16@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/lucas.jpeg"
+},
+{
+nombre: "Ayelen Antonela González Chaparro",
+oficio: "Experiencia en Atención al público, Limpieza en general, Carnet de manipulación de alimentos, Carnet de conducir vigente, Área de administración ( con título de escuela EPET N°5 EN TÉCNICO EN INFORMÁTICA)",
+email: "3816403770",
+estado: "Desocupada",
+foto: "assets/personas/ayelen.png"
+},
+{
+nombre: "Pedro Alexander Reyes",
+oficio: "Seguridad Privada",
+email: "pedroalexanderreyes221@Gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/pedro.png"
+},
+{
+nombre: "Jesus David Aguirre",
+oficio: "Soldador y Operador de Soldadura",
+email: "jesusdavidaguirre48@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/jesus.jpeg"
+},
+{
+nombre: "Erik Gabriel Ríos",
+oficio: "Ayudante de Cocina, Electricista Domiciliario, Peluqueria, Agente de Transito",
+email: "rioserikgabriel@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/erik.png"
+},
+{
+nombre: "Diego Rene Soria",
+oficio: "Oficial Albañil, Ayudante Mecanico, Ayudante Lubricista",
+email: "3838410428",
+estado: "Desocupado",
+foto: "assets/personas/diego.jpeg"
+},
+{
+nombre: "Alejandra Castillo",
+oficio: "Experiencia en Seguridad Privada, Ayudante de Cocina, Bachera y Atencion al Cliente",
+email: "tec.castillorocio@gmail.com",
+estado: "Desocupada",
+foto: "assets/personas/alejandra.png"
+},
+{
+nombre: "Ángela Yamila Yudith Cancinos",
+oficio: "Vijilador para Seguridad Privada, Informatica para Administracion y Gestion,Tecnicas de Enfermeria, Cuidados compartidos – Gestión colectiva del cuidado de personas con demencia en los valles calchaquíes",
+email: "03838489486",
+estado: "Desocupada",
+foto: "assets/personas/angela.png"
+},
+{
+nombre: "Leonel Alejandro Mendoza",
+oficio: "Experiencia en Soldador Basico, Operador de Retroexcavadora, Mantenimiento, Seguridad Privada, Tareas Generales, Mantenimiento de Edificios, Mantenimiento de Espacios, Manejo de Herramientas",
+email: "3838411601",
+estado: "Desocupado",
+foto: "assets/personas/leonel.png"
+},
+{
+nombre: "Eduardo Ramon Chaile",
+oficio: "Soldadura básica, Manejo de Herramientas, Electricidad Industrial",
+email: "chayleramoneduardo@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/eduardo.jpeg"
+},
+{
+nombre: "Santiago Carrizo",
+oficio: "Soldador y Mecanico General",
+email: "santiagoramoncarrizo3@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/santiago.jpeg"
+},
+{
+nombre: "Gisel Noemi del Valle Marcial",
+oficio: "Cursos de Gastronomia, Mozo y Camarera. Experiencia en Limpieza, Tareas de Cocina, Ayudante de Cocina, Tareas Generales, Tareas de Maestranzas, Mantenimiento, Mantenimiento de Edificios, Mantenimiento de Espacios, Conserjeria /Hoteleria, Atencion en Comercios, Gastronomia, Mozo / Bachera, Cocinera / Manejo de Alimentos",
+email: "noemymarcial61gmail.com",
+estado: "Desocupada",
+foto: "assets/personas/noemi.jpeg"
+},
+{
+nombre: "Ariel Condori",
+oficio: "Oficial Montador y Oficial Albañil",
+email: "ac2812076@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/ariel.jpeg"
+},
+{
+nombre: "Lucas Fernando Pacheco",
+oficio: "Albañileria, Ayudante de Albañil, Mantenimiento en General, Tareas en Maestranzas, Seguridad Privada, Manejo de Herramientas, Seguridad Higiene y Medio Ambiente, Montador Electricista Domiciliario",
+email: "3838- 485827",
+estado: "Desocupado",
+foto: "assets/personas/fernando.jpeg"
+},
+{
+nombre: "Juan José Gervan",
+oficio: "Experiencia: Ayudante de mecanico, Ayudante de electricista, Operario de Maquina Cargadora, Oficial Especializado, Cañista, Soldador, Oficial Albañil, Carpintero, Montador, Capataz de Cañeria Montaje y Torque, Chofer de Camión y Camionetas",
+email: "juangervan17@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/jose.jpeg"
+},
+{
+nombre: "Ismael David Delgado",
+oficio: "Experiencia: Seguridad Patrimonial, Sectores de Porteria (Requiza y Toma de Datos), Vigilancia en Altura con Equipo Optico y Relevamiento de Terreno Minero, Ayudante en Metalurgica, Ayudante de Albañil, Tareas Agricolas",
+email: "davidktm51@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/david.jpeg"
+},
+{
+nombre: "Marisol del Valle Chaile",
+oficio: "Administración e informática, educación y formación pedagógica, primeros auxilios y emergencias, seguridad e higiene, logística y transporte de cargas, mediación y resolución de conflictos, liderazgo comunitario, carpintería básica, repostería básica, censista y trabajo de campo",
+email: "mary31sol31@gmail.com",
+estado: "Desocupada",
+foto: "assets/personas/marisol.jpeg"
+},
+{
+nombre: "Santos Hermógenes Pachao",
+oficio: "Operario de mantenimiento, albañilería, plomería, obras civiles, oficial armador, montaje de estructuras, operador de autoelevador, ayudante de perforista, perforista manual, carga de explosivos, trabajos en minería, electricidad en baja, media y alta tensión, mantenimiento general",
+email: "santos78gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/santos.jpeg"
+},
+{
+nombre: "Kevin Nardo Xavier Quinteros",
+oficio: "Oficial Albañil, Ayudante Albañil, Ayudante Electricista, Ayudante de Mecanica, Medio Oficial Soldador, Andamista Montador, Carpintero Armador",
+email: "kevquinteros24@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/xavier.png"
+},
+{
+nombre: "Germán Rodrigo Arias",
+oficio: "Soldador, Montador de Estructuras Industriales, Plomero",
+email: "Rodrigoarias4625@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/german.jpeg"
+},
+];
+
+
+talentos.sort((a, b) => a.nombre.localeCompare(b.nombre));
+
+
+const contenedor = document.getElementById("lista-talentos");
+
+
+talentos.forEach(p => {
+contenedor.innerHTML += `
+<div class="card">
+<img src="${p.foto}" alt="${p.nombre}">
+<h3>${p.nombre}</h3>
+<p>${p.oficio}</p>
+<p>${p.email}</p>
+<p class="estado ${p.estado === 'Trabajando' ? 'trabajando' : 'desocupado'}">
+${p.estado}
+</p>
+</div>
+`;
+});
