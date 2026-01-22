@@ -102,7 +102,7 @@ nombre: "Alejandra Castillo",
 oficio: "Experiencia en Seguridad Privada, Ayudante de Cocina, Bachera y Atencion al Cliente",
 email: "tec.castillorocio@gmail.com",
 estado: "Desocupada",
-foto: "assets/personas/alejandra.png"
+foto: "https://imgur.com/a/ycgLQS5"
 },
 {
 nombre: "Ángela Yamila Yudith Cancinos",

@@ -1,7 +1,7 @@
 // ===== CONFIGURACIÓN FIREBASE =====
-// IMPORTANTE: Reemplazá esto con tu configuración de Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, increment, addDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDVGLeTjwAanmt9CQzPdKoeobx0SGur1uQ",
@@ -15,6 +15,12 @@ const firebaseConfig = {
 // Inicializar Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+const facebookProvider = new FacebookAuthProvider();
+
+// Estado del usuario
+let currentUser = null;
 
 // ===== MODAL =====
 const modal = document.getElementById("postModal");
@@ -54,13 +60,72 @@ function cerrarModal() {
   postIdActual = null;
 }
 
+// ===== AUTENTICACIÓN CON GOOGLE Y FACEBOOK =====
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  actualizarUIAutenticacion();
+});
+
+function actualizarUIAutenticacion() {
+  // Actualizar inputs de comentarios
+  document.querySelectorAll('.comment-input').forEach(input => {
+    if (currentUser) {
+      input.placeholder = `Comentar como ${currentUser.displayName}...`;
+      input.disabled = false;
+    } else {
+      input.placeholder = "Iniciá sesión para comentar...";
+      input.disabled = true;
+    }
+  });
+
+  // Actualizar botones de enviar
+  document.querySelectorAll('.send-comment').forEach(btn => {
+    btn.disabled = !currentUser;
+  });
+}
+
+function mostrarOpcionesLogin() {
+  const opcion = confirm("Elegí tu método de inicio de sesión:\n\nAceptar = Google\nCancelar = Facebook");
+  
+  if (opcion) {
+    loginConGoogle();
+  } else {
+    loginConFacebook();
+  }
+}
+
+async function loginConGoogle() {
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    console.error("Error al iniciar sesión con Google:", error);
+    alert("Error al iniciar sesión con Google. Por favor intentá de nuevo.");
+  }
+}
+
+async function loginConFacebook() {
+  try {
+    await signInWithPopup(auth, facebookProvider);
+  } catch (error) {
+    console.error("Error al iniciar sesión con Facebook:", error);
+    alert("Error al iniciar sesión con Facebook. Por favor intentá de nuevo.");
+  }
+}
+
+async function cerrarSesion() {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Error al cerrar sesión:", error);
+  }
+}
+
 // ===== SISTEMA DE LIKES =====
 async function inicializarLikes() {
   document.querySelectorAll(".post").forEach(async (post) => {
     const postId = post.getAttribute("data-post-id");
     const likesSpan = post.querySelector(".likes");
 
-    // Crear documento si no existe
     const postRef = doc(db, "posts", postId);
     const postDoc = await getDoc(postRef);
 
@@ -71,7 +136,6 @@ async function inicializarLikes() {
       likesSpan.textContent = postDoc.data().likes || 0;
     }
 
-    // Escuchar cambios en tiempo real
     onSnapshot(postRef, (doc) => {
       if (doc.exists()) {
         likesSpan.textContent = doc.data().likes || 0;
@@ -88,7 +152,6 @@ async function cargarLikesEnModal(postId) {
     modalLikes.textContent = postDoc.data().likes || 0;
   }
 
-  // Escuchar cambios en tiempo real en el modal
   onSnapshot(postRef, (doc) => {
     if (doc.exists()) {
       modalLikes.textContent = doc.data().likes || 0;
@@ -116,16 +179,25 @@ document.querySelectorAll(".post").forEach(post => {
 
 // ===== SISTEMA DE COMENTARIOS =====
 async function agregarComentario(postId, texto) {
+  if (!currentUser) {
+    alert("Tenés que iniciar sesión para comentar");
+    return;
+  }
+
   try {
     const comentariosRef = collection(db, "posts", postId, "comentarios");
     
     await addDoc(comentariosRef, {
       texto: texto,
+      userId: currentUser.uid,
+      userName: currentUser.displayName,
+      userPhoto: currentUser.photoURL,
       fecha: new Date().toISOString(),
       timestamp: Date.now()
     });
   } catch (error) {
     console.error("Error al agregar comentario:", error);
+    alert("Error al agregar comentario. Por favor intentá de nuevo.");
   }
 }
 
@@ -152,8 +224,15 @@ function escucharComentarios(post) {
       const comentarioDiv = document.createElement("div");
       comentarioDiv.className = "comment-item";
       comentarioDiv.innerHTML = `
-        <strong>Usuario:</strong> ${comentario.texto}
-        <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${fechaFormateada}</div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <img src="${comentario.userPhoto}" alt="${comentario.userName}" 
+               style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+          <strong style="color: #facc15;">${comentario.userName}</strong>
+        </div>
+        <div style="margin-left: 40px;">
+          ${comentario.texto}
+          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${fechaFormateada}</div>
+        </div>
       `;
       commentsList.appendChild(comentarioDiv);
     });
@@ -182,8 +261,15 @@ function escucharComentariosModal(postId) {
       const comentarioDiv = document.createElement("div");
       comentarioDiv.className = "comment-item";
       comentarioDiv.innerHTML = `
-        <strong>Usuario:</strong> ${comentario.texto}
-        <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${fechaFormateada}</div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <img src="${comentario.userPhoto}" alt="${comentario.userName}" 
+               style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+          <strong style="color: #facc15;">${comentario.userName}</strong>
+        </div>
+        <div style="margin-left: 40px;">
+          ${comentario.texto}
+          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${fechaFormateada}</div>
+        </div>
       `;
       commentsList.appendChild(comentarioDiv);
     });
@@ -196,7 +282,19 @@ document.querySelectorAll(".post").forEach(post => {
   const input = post.querySelector(".comment-input");
   const postId = post.getAttribute("data-post-id");
 
+  // Hacer que el input abra login si no está autenticado
+  input.addEventListener("click", () => {
+    if (!currentUser) {
+      mostrarOpcionesLogin();
+    }
+  });
+
   sendBtn.addEventListener("click", async () => {
+    if (!currentUser) {
+      mostrarOpcionesLogin();
+      return;
+    }
+
     const texto = input.value.trim();
 
     if (texto) {
@@ -206,12 +304,11 @@ document.querySelectorAll(".post").forEach(post => {
   });
 
   input.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && currentUser) {
       sendBtn.click();
     }
   });
 
-  // Escuchar comentarios en tiempo real
   escucharComentarios(post);
 });
 
@@ -219,7 +316,18 @@ document.querySelectorAll(".post").forEach(post => {
 const modalSendBtn = modal.querySelector(".send-comment");
 const modalInput = modal.querySelector(".comment-input");
 
+modalInput.addEventListener("click", () => {
+  if (!currentUser) {
+    mostrarOpcionesLogin();
+  }
+});
+
 modalSendBtn.addEventListener("click", async () => {
+  if (!currentUser) {
+    mostrarOpcionesLogin();
+    return;
+  }
+
   const texto = modalInput.value.trim();
   
   if (texto && postIdActual) {
@@ -229,7 +337,7 @@ modalSendBtn.addEventListener("click", async () => {
 });
 
 modalInput.addEventListener("keypress", (e) => {
-  if (e.key === "Enter") {
+  if (e.key === "Enter" && currentUser) {
     modalSendBtn.click();
   }
 });
