@@ -272,6 +272,13 @@ email: "gabytagramajo@gmail.com",
 estado: "Desocupado",
 foto: "assets/personas/beatriz.png"
 },
+{
+nombre: "Alberto Denis Tarifa",
+oficio: "Operador de Manipulador Telescopico, Conocimiento en Manejo de Hidro-Grua, Chofer de Camioneta 4x4 en Projecto Minero, Ayudante de Montaje, Servicios Generales, Ayudante de Andamios, Ayudante de Albañil, Ayudante en mecánica de bombas",
+email: "albertodenistarifa@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/tarifa.jpeg"
+},
 ];
 
 
