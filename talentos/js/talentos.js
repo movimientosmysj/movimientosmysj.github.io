@@ -43,7 +43,7 @@ foto: "assets/personas/omar.jpeg"
 },
 {
 nombre: "Joel Hernan Sequeira",
-oficio: "Curso de entrenamiento minero, Curso teórico-práctico de auxiliar técnico en higiene, seguridad y medio ambiente industrial, capacitación de trabajo en altura, capacitación de trabajo en espacio confinado",
+oficio: "Oficial mecánico, montaje mecánico, piping, montaje de equipos mecánicos, montaje de cañerías (roscadas y bridadas), alineación motor-bomba con equipo SKF, preservación de equipos rotativos y estáticos, operador de autoelevador, pruebas hidráulicas y neumáticas (PH y PN), torqueo de cañerías y válvulas, lectura de planos e isométricos, normalización y completamiento de cañerías, biselado, corte, amolado y pintura de cañerías y soportes, corte y biselado de cañería PRFV, soldadura básica, electricidad básica, confección de ATS, higiene y seguridad industrial, trabajo en altura, espacio confinado y bloqueo.",
 email: "sequeirajoelsoo@gmail.com",
 estado: "Desocupado",
 foto: "assets/personas/joel.jpeg"
