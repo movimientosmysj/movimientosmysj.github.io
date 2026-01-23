@@ -265,6 +265,13 @@ email: "luisolarte519@gmail.com",
 estado: "Desocupado",
 foto: "assets/personas/marcos.png"
 },
+{
+nombre: "Gabriela Beatríz Gramajo",
+oficio: "Tecnico Superior en Gestion y Evaluacion del Ambiente, Profesorado en Educacion Secundaria en Geografia, Monitor en Seguridad Minera, Gestion Ambiental, Geología y Docencia: Procesamiento y ordenamiento de información hidrogeológica, colaboración en la Dirección de Evaluación y Recursos Hídricos (Aguas Subterráneas), participación en estudios hidrogeológicos del Valle Central, Cuenca del Este y Faldeo Oriental del Ambato (Proyecto INA), docencia suplente en Higiene, Seguridad y Protección Ambiental (EPET N°5) y en Proceso Productivo I y II (Escuela Rural N°20).",
+email: "gabytagramajo@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/beatriz.png"
+},
 ];
 
 
