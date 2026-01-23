@@ -51,7 +51,7 @@ foto: "assets/personas/joel.jpeg"
 {
 nombre: "Jose Felipe Alvarez",
 oficio: "Técnico Mecánico, Ayudante de Mecánica, Soldadura, Oficial Montador de estructuras, Oficial Cañista Piping, Tareas generales, Mantenimiento de espacios, Manteniendo de edificios, Mantenimiento en general, Manejo de herramientas, Trabajo en alturas, Trabajo confinados, Mantenimiento de bombas hidráulicas",
-email: "+5493838471839",
+email: "josealvarez1419cb@gmail.com",
 estado: "Desocupado",
 foto: "assets/personas/jose.png"
 },
@@ -102,7 +102,7 @@ nombre: "Alejandra Castillo",
 oficio: "Experiencia en Seguridad Privada, Ayudante de Cocina, Bachera y Atencion al Cliente",
 email: "tec.castillorocio@gmail.com",
 estado: "Desocupada",
-foto: "https://imgur.com/a/ycgLQS5"
+foto: "assets/personas/alejandra.png"
 },
 {
 nombre: "Ángela Yamila Yudith Cancinos",
@@ -194,6 +194,55 @@ oficio: "Soldador, Montador de Estructuras Industriales, Plomero",
 email: "Rodrigoarias4625@gmail.com",
 estado: "Desocupado",
 foto: "assets/personas/german.jpeg"
+},
+{
+nombre: "Melisa Escalante",
+oficio: "Gastronomia, Seguridad e Higiene Laboral, Control de Calidad, Electricidad Domiciliar Basica, Plomeria Domiciliaria, Hoteleria",
+email: "emelisa553@gmail.com",
+estado: "Desocupada",
+foto: "assets/personas/juana.png"
+},
+{
+nombre: "Bruno Benjamin Faciano",
+oficio: "Ayudante de Albañil y Plomeria, Mecanica Basica, Chofer de Camion y Camioneta",
+email: "brunofaciano25@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/benjamin.jpeg"
+},
+{
+nombre: "Hector Ariel Toranzos",
+oficio: "Operador de Autoelevador, Retroexcavadora, Pala Cargadora, Tractor y Maquinas de Hilanderia. Chofer de Autos, Trafic y Camionetas. Ayudante Albañil, Auxiliar de Plomeria",
+email: "hector.toranzos.9@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/hector.jpeg"
+},
+{
+nombre: "Agustín Maximiliano Herrera",
+oficio: "Electromecanico, Auxiliar Electricista, Vigilador de Seguridad Privada",
+email: "herreraagustin21@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/agustin.jpeg"
+},
+{
+nombre: "Fiorella Paez",
+oficio: "Tecnica Superior en Procesos Mineros, Seguridad, Higiene y Medio Ambiente, Auxiliar de Laboratorio de Litio, Recursos Humanos, Operador de Planta Minera, Pañolera Especializada en Logistica, Operadora de Informatica para Administracion y Gestion",
+email: "fiorecdp14@gmail.com",
+estado: "Desocupada",
+foto: "assets/personas/fiorella.png"
+},
+{
+nombre: "Ernesto Fernando Mamani",
+oficio: "Capacitacion Tecnico Constructor (Soldadura), Ayudante Carpintero, Ayudante Soldador, Ayudante Electricista, Construcciones en seco",
+email: "mamaniernesto607@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/fernando.png"
+},
+{
+nombre: "Luis Arnaldo Olarte",
+oficio: "Electricista Industrial, Mecatronica, Programador Web (Frontend)",
+email: "luisolarte519@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/luis.jpeg"
 },
 ];
 
