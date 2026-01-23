@@ -1,15 +1,15 @@
 // ===== CONFIGURACIÓN FIREBASE =====
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, increment, addDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { getAuth, signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, increment, addDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDVGLeTjwAanmt9CQzPdKoeobx0SGur1uQ",
+  apiKey: "AIzaSyDVGLeCjwAanmt9CQ2PdKoeobx0S6uf1uQ",
   authDomain: "movimientosmysj.firebaseapp.com",
   projectId: "movimientosmysj",
   storageBucket: "movimientosmysj.firebasestorage.app",
   messagingSenderId: "1025682798044",
-  appId: "1:1025682798044:web:481494ada4cf96556f94b19"
+  appId: "1:1025682798044:web:481404ada6f96556f94b19"
 };
 
 // Inicializar Firebase
@@ -17,7 +17,6 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
-const facebookProvider = new FacebookAuthProvider();
 
 // Estado del usuario
 let currentUser = null;
@@ -60,7 +59,7 @@ function cerrarModal() {
   postIdActual = null;
 }
 
-// ===== AUTENTICACIÓN CON GOOGLE Y FACEBOOK =====
+// ===== AUTENTICACIÓN CON GOOGLE =====
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
   actualizarUIAutenticacion();
@@ -74,23 +73,25 @@ function actualizarUIAutenticacion() {
       input.disabled = false;
     } else {
       input.placeholder = "Iniciá sesión para comentar...";
-      input.disabled = true;
+      input.disabled = false; // Dejarlo habilitado para que puedan hacer click
     }
   });
 
   // Actualizar botones de enviar
   document.querySelectorAll('.send-comment').forEach(btn => {
-    btn.disabled = !currentUser;
+    if (currentUser) {
+      btn.disabled = false;
+    } else {
+      btn.disabled = false; // Dejarlo habilitado
+      btn.textContent = "Iniciar sesión";
+    }
   });
-}
 
-function mostrarOpcionesLogin() {
-  const opcion = confirm("Elegí tu método de inicio de sesión:\n\nAceptar = Google\nCancelar = Facebook");
-  
-  if (opcion) {
-    loginConGoogle();
-  } else {
-    loginConFacebook();
+  // Restaurar texto de botones si está logueado
+  if (currentUser) {
+    document.querySelectorAll('.send-comment').forEach(btn => {
+      btn.textContent = "Enviar";
+    });
   }
 }
 
@@ -100,15 +101,6 @@ async function loginConGoogle() {
   } catch (error) {
     console.error("Error al iniciar sesión con Google:", error);
     alert("Error al iniciar sesión con Google. Por favor intentá de nuevo.");
-  }
-}
-
-async function loginConFacebook() {
-  try {
-    await signInWithPopup(auth, facebookProvider);
-  } catch (error) {
-    console.error("Error al iniciar sesión con Facebook:", error);
-    alert("Error al iniciar sesión con Facebook. Por favor intentá de nuevo.");
   }
 }
 
@@ -285,13 +277,13 @@ document.querySelectorAll(".post").forEach(post => {
   // Hacer que el input abra login si no está autenticado
   input.addEventListener("click", () => {
     if (!currentUser) {
-      mostrarOpcionesLogin();
+      loginConGoogle();
     }
   });
 
   sendBtn.addEventListener("click", async () => {
     if (!currentUser) {
-      mostrarOpcionesLogin();
+      loginConGoogle();
       return;
     }
 
@@ -304,8 +296,12 @@ document.querySelectorAll(".post").forEach(post => {
   });
 
   input.addEventListener("keypress", (e) => {
-    if (e.key === "Enter" && currentUser) {
-      sendBtn.click();
+    if (e.key === "Enter") {
+      if (!currentUser) {
+        loginConGoogle();
+      } else {
+        sendBtn.click();
+      }
     }
   });
 
@@ -318,13 +314,13 @@ const modalInput = modal.querySelector(".comment-input");
 
 modalInput.addEventListener("click", () => {
   if (!currentUser) {
-    mostrarOpcionesLogin();
+    loginConGoogle();
   }
 });
 
 modalSendBtn.addEventListener("click", async () => {
   if (!currentUser) {
-    mostrarOpcionesLogin();
+    loginConGoogle();
     return;
   }
 
@@ -337,8 +333,12 @@ modalSendBtn.addEventListener("click", async () => {
 });
 
 modalInput.addEventListener("keypress", (e) => {
-  if (e.key === "Enter" && currentUser) {
-    modalSendBtn.click();
+  if (e.key === "Enter") {
+    if (!currentUser) {
+      loginConGoogle();
+    } else {
+      modalSendBtn.click();
+    }
   }
 });
 
