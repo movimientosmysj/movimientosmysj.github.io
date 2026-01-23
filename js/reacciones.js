@@ -50,8 +50,12 @@ document.querySelectorAll(".post-image").forEach(img => {
 });
 
 // Cerrar modal
-document.getElementById("closeModal").addEventListener("click", cerrarModal);
-document.querySelector(".post-modal-overlay").addEventListener("click", cerrarModal);
+if (document.getElementById("closeModal")) {
+  document.getElementById("closeModal").addEventListener("click", cerrarModal);
+}
+if (document.querySelector(".post-modal-overlay")) {
+  document.querySelector(".post-modal-overlay").addEventListener("click", cerrarModal);
+}
 
 function cerrarModal() {
   modal.classList.remove("active");
@@ -62,6 +66,7 @@ function cerrarModal() {
 // ===== AUTENTICACIÓN CON GOOGLE =====
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
+  console.log("Estado de autenticación:", currentUser ? "Logueado" : "No logueado");
   actualizarUIAutenticacion();
 });
 
@@ -79,25 +84,20 @@ function actualizarUIAutenticacion() {
 
   // Actualizar botones de enviar
   document.querySelectorAll('.send-comment').forEach(btn => {
+    btn.disabled = false; // Siempre habilitado
     if (currentUser) {
-      btn.disabled = false;
+      btn.textContent = "Enviar";
     } else {
-      btn.disabled = false; // Dejarlo habilitado
       btn.textContent = "Iniciar sesión";
     }
   });
-
-  // Restaurar texto de botones si está logueado
-  if (currentUser) {
-    document.querySelectorAll('.send-comment').forEach(btn => {
-      btn.textContent = "Enviar";
-    });
-  }
 }
 
 async function loginConGoogle() {
+  console.log("Intentando login con Google...");
   try {
-    await signInWithPopup(auth, googleProvider);
+    const result = await signInWithPopup(auth, googleProvider);
+    console.log("Login exitoso:", result.user.displayName);
   } catch (error) {
     console.error("Error al iniciar sesión con Google:", error);
     alert("Error al iniciar sesión con Google. Por favor intentá de nuevo.");
@@ -107,6 +107,7 @@ async function loginConGoogle() {
 async function cerrarSesion() {
   try {
     await signOut(auth);
+    console.log("Sesión cerrada");
   } catch (error) {
     console.error("Error al cerrar sesión:", error);
   }
@@ -117,6 +118,8 @@ async function inicializarLikes() {
   document.querySelectorAll(".post").forEach(async (post) => {
     const postId = post.getAttribute("data-post-id");
     const likesSpan = post.querySelector(".likes");
+
+    if (!likesSpan) return;
 
     const postRef = doc(db, "posts", postId);
     const postDoc = await getDoc(postRef);
@@ -156,6 +159,8 @@ document.querySelectorAll(".post").forEach(post => {
   const likeBtn = post.querySelector(".like");
   const postId = post.getAttribute("data-post-id");
 
+  if (!likeBtn) return;
+
   likeBtn.addEventListener("click", async () => {
     const postRef = doc(db, "posts", postId);
 
@@ -172,10 +177,12 @@ document.querySelectorAll(".post").forEach(post => {
 // ===== SISTEMA DE COMENTARIOS =====
 async function agregarComentario(postId, texto) {
   if (!currentUser) {
-    alert("Tenés que iniciar sesión para comentar");
+    console.log("Usuario no autenticado, abriendo login...");
+    await loginConGoogle();
     return;
   }
 
+  console.log("Agregando comentario...");
   try {
     const comentariosRef = collection(db, "posts", postId, "comentarios");
     
@@ -187,6 +194,7 @@ async function agregarComentario(postId, texto) {
       fecha: new Date().toISOString(),
       timestamp: Date.now()
     });
+    console.log("Comentario agregado exitosamente");
   } catch (error) {
     console.error("Error al agregar comentario:", error);
     alert("Error al agregar comentario. Por favor intentá de nuevo.");
@@ -196,6 +204,9 @@ async function agregarComentario(postId, texto) {
 function escucharComentarios(post) {
   const postId = post.getAttribute("data-post-id");
   const commentsList = post.querySelector(".comments-list");
+
+  if (!commentsList) return;
+
   const comentariosRef = collection(db, "posts", postId, "comentarios");
   const q = query(comentariosRef, orderBy("timestamp", "asc"));
 
@@ -232,7 +243,11 @@ function escucharComentarios(post) {
 }
 
 function escucharComentariosModal(postId) {
+  if (!modal) return;
+  
   const commentsList = modal.querySelector(".comments-list");
+  if (!commentsList) return;
+
   const comentariosRef = collection(db, "posts", postId, "comentarios");
   const q = query(comentariosRef, orderBy("timestamp", "asc"));
 
@@ -274,31 +289,44 @@ document.querySelectorAll(".post").forEach(post => {
   const input = post.querySelector(".comment-input");
   const postId = post.getAttribute("data-post-id");
 
+  if (!sendBtn || !input) return;
+
   // Hacer que el input abra login si no está autenticado
-  input.addEventListener("click", () => {
+  input.addEventListener("click", async (e) => {
+    console.log("Click en input, usuario:", currentUser ? "logueado" : "no logueado");
     if (!currentUser) {
-      loginConGoogle();
+      e.preventDefault();
+      await loginConGoogle();
     }
   });
 
-  sendBtn.addEventListener("click", async () => {
+  sendBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    console.log("Click en botón enviar");
+    
     if (!currentUser) {
-      loginConGoogle();
+      console.log("No hay usuario, abriendo login...");
+      await loginConGoogle();
       return;
     }
 
     const texto = input.value.trim();
+    console.log("Texto del comentario:", texto);
 
     if (texto) {
       await agregarComentario(postId, texto);
       input.value = "";
+    } else {
+      console.log("Texto vacío, no se envía");
     }
   });
 
-  input.addEventListener("keypress", (e) => {
+  input.addEventListener("keypress", async (e) => {
     if (e.key === "Enter") {
+      e.preventDefault();
+      console.log("Enter presionado");
       if (!currentUser) {
-        loginConGoogle();
+        await loginConGoogle();
       } else {
         sendBtn.click();
       }
@@ -309,38 +337,50 @@ document.querySelectorAll(".post").forEach(post => {
 });
 
 // Manejar envío de comentarios en modal
-const modalSendBtn = modal.querySelector(".send-comment");
-const modalInput = modal.querySelector(".comment-input");
+if (modal) {
+  const modalSendBtn = modal.querySelector(".send-comment");
+  const modalInput = modal.querySelector(".comment-input");
 
-modalInput.addEventListener("click", () => {
-  if (!currentUser) {
-    loginConGoogle();
-  }
-});
+  if (modalSendBtn && modalInput) {
+    modalInput.addEventListener("click", async (e) => {
+      console.log("Click en input modal");
+      if (!currentUser) {
+        e.preventDefault();
+        await loginConGoogle();
+      }
+    });
 
-modalSendBtn.addEventListener("click", async () => {
-  if (!currentUser) {
-    loginConGoogle();
-    return;
-  }
+    modalSendBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      console.log("Click en botón enviar modal");
+      
+      if (!currentUser) {
+        await loginConGoogle();
+        return;
+      }
 
-  const texto = modalInput.value.trim();
-  
-  if (texto && postIdActual) {
-    await agregarComentario(postIdActual, texto);
-    modalInput.value = "";
-  }
-});
+      const texto = modalInput.value.trim();
+      console.log("Texto del comentario modal:", texto);
+      
+      if (texto && postIdActual) {
+        await agregarComentario(postIdActual, texto);
+        modalInput.value = "";
+      }
+    });
 
-modalInput.addEventListener("keypress", (e) => {
-  if (e.key === "Enter") {
-    if (!currentUser) {
-      loginConGoogle();
-    } else {
-      modalSendBtn.click();
-    }
+    modalInput.addEventListener("keypress", async (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (!currentUser) {
+          await loginConGoogle();
+        } else {
+          modalSendBtn.click();
+        }
+      }
+    });
   }
-});
+}
 
 // Inicializar al cargar la página
+console.log("Inicializando Firebase...");
 inicializarLikes();
