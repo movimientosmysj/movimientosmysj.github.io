@@ -244,6 +244,27 @@ email: "luisolarte519@gmail.com",
 estado: "Desocupado",
 foto: "assets/personas/luis.jpeg"
 },
+{
+nombre: "Fatima Gabriela Ayuza",
+oficio: "Seguridad Privada, Ayudante de Cocina, Limpieza en General y Niñera",
+email: "ayuzagabrielafatima6@gmail.com ",
+estado: "Desocupado",
+foto: "assets/personas/fatima.jpeg"
+},
+{
+nombre: "Luis Rene Suarez",
+oficio: "Todo tipo de trabajo industrial, Montage, Pintor, Aislacion termica, Amolador, Cañista, Presentador cañista",
+email: "reneluissuarez4@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/rene.jpeg"
+},
+{
+nombre: "Marcos Antonio Contreras",
+oficio: "Experiencia en Conductor Camiones de Acarreo, Camion Regador. Manejo defensivo de camión e IZAJE hasta 20 toneladas, Transporte de mercancías peligrosas",
+email: "luisolarte519@gmail.com",
+estado: "Desocupado",
+foto: "assets/personas/marcos.png"
+},
 ];
 
 
